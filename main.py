@@ -1,5 +1,3 @@
-from datetime import datetime
-
 from models.sample import Sample
 from models.order import Order
 from repository.sample_repository import SampleRepository
@@ -47,7 +45,7 @@ def demo_sample_crud(repo: SampleRepository):
 
 
 def demo_order_crud(repo: OrderRepository):
-    order_id = "ORD-" + datetime.now().strftime("%Y%m%d-%H%M")
+    order_id = repo.generate_order_id()
 
     print_section("Order - 기존 데이터 조회 (재실행 시 영속성 확인)")
     for order in repo.get_all():

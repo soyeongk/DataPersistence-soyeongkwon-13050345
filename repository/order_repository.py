@@ -1,4 +1,5 @@
 import os
+from datetime import datetime
 
 from models.order import Order
 from repository.json_repository import load_json, save_json
@@ -13,6 +14,17 @@ class OrderRepository:
 
     def get_all(self) -> list[Order]:
         return [Order.from_dict(item) for item in load_json(self.file_path)]
+
+    def generate_order_id(self, base_time: datetime | None = None) -> str:
+        base_time = base_time or datetime.now()
+        prefix = f"ORD-{base_time.strftime('%Y%m%d-%H%M')}"
+        existing_ids = {order.order_id for order in self.get_all()}
+        seq = 1
+        while True:
+            candidate = f"{prefix}-{seq:02d}"
+            if candidate not in existing_ids:
+                return candidate
+            seq += 1
 
     def get_by_id(self, order_id: str) -> Order | None:
         for order in self.get_all():
